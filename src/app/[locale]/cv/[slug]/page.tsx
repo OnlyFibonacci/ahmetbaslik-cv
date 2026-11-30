@@ -85,7 +85,7 @@ export default async function CvPage({ params }: Props) {
         </Link>
         <CvPdfButton />
       </div>
-      <CvDocumentView doc={doc} />
+      <CvDocumentView doc={doc} slug={slug} />
     </div>
   );
 }

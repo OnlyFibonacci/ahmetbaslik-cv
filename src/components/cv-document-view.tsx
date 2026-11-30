@@ -1,16 +1,20 @@
 import { getTranslations } from "next-intl/server";
 
-import type { CvDocument } from "@/content/cv/types";
+import type { CvDocument, CvSlug } from "@/content/cv/types";
+import { cn } from "@/lib/utils";
 
 interface CvDocumentViewProps {
   doc: CvDocument;
+  /** PDF sayfa kırılımı gibi slug’a özel davranış için */
+  slug?: CvSlug;
 }
 
 /**
  * ATS uyumlu tek sütun özgeçmiş: sade tipografi, ikon/fotoğraf yok, Türkçe karakter destekli.
  */
-export async function CvDocumentView({ doc }: CvDocumentViewProps) {
+export async function CvDocumentView({ doc, slug }: CvDocumentViewProps) {
   const t = await getTranslations("cv");
+  const forceLanguagesPageBreak = slug === "research-assistant";
 
   const contactParts = [
     doc.contactEmail,
@@ -134,7 +138,12 @@ export async function CvDocumentView({ doc }: CvDocumentViewProps) {
         </div>
       </section>
 
-      <section className="cv-section-languages mt-6">
+      <section
+        className={cn(
+          "cv-section-languages mt-6",
+          forceLanguagesPageBreak && "cv-section-languages--page-break"
+        )}
+      >
         <h2 className="border-b border-foreground/15 pb-1 text-sm font-semibold uppercase tracking-wide text-foreground">
           {t("languages")}
         </h2>
